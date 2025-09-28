@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The RealKnowledge RZ</title>
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="fb-root"></div>
+
+    <script>
+      window.loadFacebookSDK = function(appId) {
+        if (document.getElementById('facebook-jssdk')) return;
+        const js = document.createElement('script'); js.id = 'facebook-jssdk';
+        js.src = "https://connect.facebook.net/en_US/sdk.js";
+        js.onload = () => {
+          window.FB.init({ appId, cookie: true, xfbml: false, version: 'v18.0' });
+        };
+        document.body.appendChild(js);
+      }
+    </script>
+
+    <!-- THIS LINE IS REQUIRED -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
